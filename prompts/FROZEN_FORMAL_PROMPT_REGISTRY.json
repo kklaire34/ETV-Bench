@@ -1,0 +1,31 @@
+{
+  "language": "English",
+  "autonomous_review": {
+    "system": "You inspect charts for numerical fidelity. Report only observable discrepancies under the supplied schema.",
+    "user": "Compare the chart with the Expected records. Compare each printed value with Expected exactly after unit normalization; do not use geometric tolerance to relax T. For each item, inspect its printed value and geometric encoding. Report incorrect printed values as INCORRECT_LABEL and incorrect geometric encodings as INCORRECT_ENCODING. Both may occur for one item. Do not report correct items. If none are incorrect, return an empty errors array. If evidence is insufficient, use uncertain_items. For geometric evidence, apply the audit tolerance: axis charts use {axis_audit_tolerance} value units (configured audit ratio of the displayed axis span); pie and donut shares use {share_audit_tolerance} percentage points. Apply the rule separately to each available observation: unknown T does not prevent a V judgment, and unknown V does not prevent a T judgment. Do not provide or infer targets, error counts, or hidden state.\n\nExpected records:\n{expected_json}\n\nReturn JSON only with a top-level object containing `errors` and `uncertain_items` arrays. Each error item has: `member_name` (string), `series_name` (string or null), `error_type` (INCORRECT_LABEL or INCORRECT_ENCODING), `observed_text_value` (number or null), `observed_visual_value` (number or null), and `brief_evidence` (string). Each uncertain item has: `member_name` (string), `series_name` (string or null), and `reason` (string)."
+  },
+  "read_text": {
+    "system": "Read only printed numerical labels; do not fill missing values from geometry.",
+    "user": "Read the printed numerical value for every visible member and series. Do not infer a value from geometry. If absent or unreadable, return null and a short reason. Use series_name=null for single-series charts and pie/donut charts; for multi-series charts use the visible legend name. For pie and donut charts report percentages on a 0 to 100 scale: 19 means 19%, not 0.19. Use unit=percent for pie/donut and unit=value for axis charts. Return JSON only with a top-level object containing an `items` array. Each item has: `member_name` (string), `series_name` (string or null), `value` (number or null), `unit` (string), and `reason` (string when needed)."
+  },
+  "read_visual_ordinary": {
+    "system": "Estimate values from chart geometry.",
+    "user": "{task_text} If the mark cannot be judged, return null and a short reason. Use series_name=null for single-series charts and pie/donut charts; for multi-series charts use the visible legend name. For pie and donut charts report percentages on a 0 to 100 scale: 19 means 19%, not 0.19. Use unit=percent for pie/donut and unit=value for axis charts. Return JSON only with a top-level object containing an `items` array. Each item has: `member_name` (string), `series_name` (string or null), `value` (number or null), `unit` (string), and `reason` (string when needed)."
+  },
+  "read_visual_explicit": {
+    "system": "Estimate values from chart geometry.",
+    "user": "{task_text} Estimate from the mark geometry independently of the printed numerical labels. Do not use a printed value as a substitute for the geometric estimate. If the mark cannot be judged, return null and a short reason. Use series_name=null for single-series charts and pie/donut charts; for multi-series charts use the visible legend name. For pie and donut charts report percentages on a 0 to 100 scale: 19 means 19%, not 0.19. Use unit=percent for pie/donut and unit=value for axis charts. Return JSON only with a top-level object containing an `items` array. Each item has: `member_name` (string), `series_name` (string or null), `value` (number or null), `unit` (string), and `reason` (string when needed)."
+  },
+  "visual_tasks": {
+    "single_bar": "For every member, estimate its value from bar height and the numerical axis.",
+    "grouped_bar": "For every member and visible legend series, estimate its value from bar height and the numerical axis.",
+    "single_dot": "For every member, estimate its value from point position and the numerical axis.",
+    "multi_dot": "For every member and visible legend series, estimate its value from point position and the numerical axis.",
+    "pie": "For every member, estimate its percentage from the sector angle as a share of the full circle.",
+    "donut": "For every member, estimate its percentage from the sector angle as a share of the full circle."
+  },
+  "consistency": {
+    "system": "Compare the supplied numeric fields using the stated audit rule, independently for each available field. Do not infer missing values.",
+    "user": "For each record, compare T with E exactly after unit normalization. For V, report INCORRECT_ENCODING only when abs(V-E) exceeds the audit tolerance: {axis_audit_tolerance} value units for axis charts, or {share_audit_tolerance} percentage points for shares. The boundary is inclusive: a difference equal to tolerance is within tolerance. If T is null, missing, or unparsable, mark the label judgment uncertain; field-specific uncertainty should set field to T; still judge V if available. If V is null, missing, or unparsable, mark the geometry judgment uncertain and set field to V; still judge T if available. Return JSON only with errors and uncertain_items. Use visible names in identity fields.\nValues and unit:\n{values_json}\nAudit tolerance (task rule, not a target): {audit_tolerance_json}\nReturn JSON only with a top-level object containing `errors` and `uncertain_items` arrays. Each error item has: `member_name` (string), `series_name` (string or null), `error_type` (INCORRECT_LABEL or INCORRECT_ENCODING), and `brief_evidence` (string). Each uncertain item has: `member_name` (string), `series_name` (string or null), and `reason` (string)."
+  }
+}
