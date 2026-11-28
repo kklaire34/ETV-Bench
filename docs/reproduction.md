@@ -1,0 +1,3 @@
+# Reproduction status
+
+`generation/formal_benchmark_v2.py` uses a formal v2 sampling configuration and frozen pilot renderers. The 96-image subset was rendered locally; final v2.1 annotation repairs and complete pixel-level reproducibility remain unverified. `generation/generate.py`, `configs/dev_config.json`, and `evaluation/requests.py` are historical development workflow components, requiring generated `data/dev/manifest.jsonl`, `data/dev/diagnostic_logic.json`, and fixtures. Do not use them as formal data without reconciling versions. The prompt registry is `prompts/FROZEN_FORMAL_PROMPT_REGISTRY.json`; path references have been aligned, but task-by-task equivalence to final experiment requests is not yet verified. No API calls are needed for local scoring.

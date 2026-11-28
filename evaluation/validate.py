@@ -147,7 +147,7 @@ def read_csv_rows(path):
 
 
 def validate_prompt_contract(project):
-    failures=[];counts={};reg=json.loads((project/"prompts/registry.json").read_text(encoding="utf-8"));main=reg["autonomous_review"]["user"];ordinary=reg["read_visual_ordinary"]["user"];explicit=reg["read_visual_explicit"]["user"];contract="Compare each printed value with Expected exactly after unit normalization" in main and "{axis_audit_tolerance}" in main and "{share_audit_tolerance}" in main
+    failures=[];counts={};reg=json.loads((project/"prompts/FROZEN_FORMAL_PROMPT_REGISTRY.json").read_text(encoding="utf-8"));main=reg["autonomous_review"]["user"];ordinary=reg["read_visual_ordinary"]["user"];explicit=reg["read_visual_explicit"]["user"];contract="Compare each printed value with Expected exactly after unit normalization" in main and "{axis_audit_tolerance}" in main and "{share_audit_tolerance}" in main
     check(contract,"main_exact_T_and_audit_tolerance",failures,counts)
     check("Do not assume the printed number is correct evidence of the geometry" not in main,"removed_extra_main_antidistraction",failures,counts)
     check("printed" not in ordinary.lower(),"ordinary_geometry_prompt_no_label_instruction",failures,counts)

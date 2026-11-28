@@ -38,7 +38,7 @@ def request_row(project: Path, config: dict, manifest: dict, model: str, task_ki
     return row
 
 
-def build_plans(project: Path, config_path: str|Path="configs/dev_config.json", registry_path: str|Path="prompts/registry.json", output_dir: str|Path|None=None):
+def build_plans(project: Path, config_path: str|Path="configs/dev_config.json", registry_path: str|Path="prompts/FROZEN_FORMAL_PROMPT_REGISTRY.json", output_dir: str|Path|None=None):
     config_path=Path(config_path)
     if not config_path.is_absolute(): config_path=project/config_path
     registry_path=Path(registry_path)

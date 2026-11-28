@@ -4,3 +4,10 @@ __pycache__/
 *.log
 .venv/
 .smoke/
+
+data/
+results/
+output/
+*.aux
+*.out
+*.synctex.gz

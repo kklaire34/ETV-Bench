@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the associated manuscript."
+type: software
+title: "ETV-bench: A Controlled Benchmark for Visual-Encoding Verification in Charts"
+authors:
+  - family-names: Qiu
+    given-names: Ruohan
+  - family-names: Yang
+    given-names: Dingkang
+  - family-names: Zhu
+    given-names: Xiaoguang
+  - family-names: Liu
+    given-names: Yang
+  - family-names: Liu
+    given-names: Jun
+repository-code: "https://github.com/kklaire34/ETV-Bench"

@@ -475,7 +475,7 @@ def build_full_state_consistency_audit(output_root: Path, config_path: Path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from generation import chart_pilot
-    from src.angle_magnitude_pilot_v2 import values_for_state as angle_values_for_state
+    from generation.angle_magnitude_pilot_v2 import values_for_state as angle_values_for_state
 
     output_root = output_root.resolve()
     config_path = config_path.resolve()

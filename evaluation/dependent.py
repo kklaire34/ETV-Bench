@@ -124,7 +124,7 @@ def build_dependent_plan(
     config_bytes = config_path.read_bytes()
     cfg = json.loads(config_bytes.decode("utf-8-sig"))
     config_sha = hashlib.sha256(config_bytes).hexdigest()
-    reg_path = project / "prompts" / "registry.json"
+    reg_path = project / "prompts" / "FROZEN_FORMAL_PROMPT_REGISTRY.json"
     reg = json.loads(reg_path.read_text(encoding="utf-8-sig"))
     requests = read_jsonl(plan_path)
     manifests = read_jsonl(project / "data/dev/manifest.jsonl")
