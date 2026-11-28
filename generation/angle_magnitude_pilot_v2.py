@@ -12,9 +12,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from src import chart_pilot as v1pilot
-from src.chart_pilot import build_renderer_config, draw_angle_shared, sha256_file
-from src import generate as formal
+from generation import chart_pilot as v1pilot
+from generation.chart_pilot import build_renderer_config, draw_angle_shared, sha256_file
+from generation import generate as formal
 import matplotlib
 matplotlib.use("Agg")
 

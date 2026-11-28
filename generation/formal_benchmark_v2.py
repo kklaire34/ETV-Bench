@@ -617,9 +617,9 @@ def render_formal(output_root: Path, subset: bool = True) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    import src.chart_pilot as chart_renderer
-    import src.generate as formal_renderer
-    from src.chart_pilot import (build_renderer_config, draw_angle_shared, draw_horizontal,
+    import generation.chart_pilot as chart_renderer
+    import generation.generate as formal_renderer
+    from generation.chart_pilot import (build_renderer_config, draw_angle_shared, draw_horizontal,
                                  draw_stacked_vertical, draw_vertical_shared)
     pilot=read_json(ROOT/"calibration/chart_generation_pilot_v1/config/pilot_config.json")
     angle=read_json(ROOT/"calibration/angle_magnitude_pilot_v2/config/angle_pilot_config.json")

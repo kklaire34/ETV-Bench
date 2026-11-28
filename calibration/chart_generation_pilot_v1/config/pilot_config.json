@@ -1,0 +1,44 @@
+{
+  "pilot_version": "chart_generation_pilot_v1",
+  "dataset_version": "etv_chart_pilot_v1",
+  "config_version": "chart_pilot_v1.0.0",
+  "renderer_version": "etv_fixed_layout_candidate_v1",
+  "split": "calibration_pilot",
+  "seed": 20261021,
+  "renderer": {
+    "backend": "matplotlib_agg",
+    "dpi": 110,
+    "figsize_inches": [10, 6],
+    "font_family": "DejaVu Sans",
+    "label_font_size": 10,
+    "member_font_size": 10,
+    "title_font_size": 12,
+    "grid_alpha": 0.22,
+    "label_gap_points": 5,
+    "fixed_subplot": {"left": 0.125, "right": 0.9, "bottom": 0.11, "top": 0.88}
+  },
+  "numeric_axis": {"min": 0, "max": 200, "ticks": [0, 40, 80, 120, 160, 200]},
+  "axis_span_magnitudes": {"Small": 0.1, "Medium": 0.2, "Large": 0.3},
+  "angle_percentage_point_magnitudes": {"Small": 4, "Medium": 8, "Large": 12},
+  "angle": {"start_angle_deg": 90, "primary_target": "A", "compensation_target": "B", "members": ["A", "B", "C", "D", "E"], "expected_shares": {"A": 30, "B": 25, "C": 20, "D": 15, "E": 10}},
+  "chart_subtypes": [
+    {"type_id": "L1", "name": "Vertical Single-Series Bar", "encoding_family": "length", "renderer": "vertical_bar", "members": ["A", "B", "C", "D", "E"], "series": ["Series A"], "expected": {"Series A": {"A": 60, "B": 80, "C": 100, "D": 120, "E": 140}}, "target_member": "C", "target_series": "Series A", "base_index": 0},
+    {"type_id": "L2", "name": "Horizontal Single-Series Bar", "encoding_family": "length", "renderer": "horizontal_bar", "members": ["A", "B", "C", "D", "E"], "series": ["Series A"], "expected": {"Series A": {"A": 60, "B": 80, "C": 100, "D": 120, "E": 140}}, "target_member": "C", "target_series": "Series A", "base_index": 0},
+    {"type_id": "L3", "name": "Vertical Grouped Bar", "encoding_family": "length", "renderer": "vertical_bar", "members": ["A", "B", "C", "D"], "series": ["Series A", "Series B"], "expected": {"Series A": {"A": 60, "B": 80, "C": 100, "D": 120}, "Series B": {"A": 80, "B": 100, "C": 120, "D": 140}}, "target_member": "B", "target_series": "Series B", "base_index": 0},
+    {"type_id": "L4", "name": "Horizontal Grouped Bar", "encoding_family": "length", "renderer": "horizontal_bar", "members": ["A", "B", "C", "D"], "series": ["Series A", "Series B"], "expected": {"Series A": {"A": 60, "B": 80, "C": 100, "D": 120}, "Series B": {"A": 80, "B": 100, "C": 120, "D": 140}}, "target_member": "B", "target_series": "Series B", "base_index": 0},
+    {"type_id": "L5", "name": "Vertical Stacked Bar", "encoding_family": "length", "renderer": "vertical_stacked_bar", "members": ["A", "B", "C", "D"], "series": ["Segment A", "Segment B", "Segment C"], "expected": {"Segment A": {"A": 25, "B": 20, "C": 20, "D": 30}, "Segment B": {"A": 60, "B": 75, "C": 80, "D": 70}, "Segment C": {"A": 20, "B": 20, "C": 15, "D": 20}}, "target_member": "B", "target_series": "Segment B", "base_index": 0},
+    {"type_id": "L6", "name": "Horizontal Stacked Bar", "encoding_family": "length", "renderer": "horizontal_stacked_bar", "members": ["A", "B", "C", "D"], "series": ["Segment A", "Segment B", "Segment C"], "expected": {"Segment A": {"A": 25, "B": 20, "C": 20, "D": 30}, "Segment B": {"A": 60, "B": 75, "C": 80, "D": 70}, "Segment C": {"A": 20, "B": 20, "C": 20, "D": 20}}, "target_member": "B", "target_series": "Segment B", "base_index": 0},
+    {"type_id": "P1", "name": "Vertical Single-Series Dot Plot", "encoding_family": "position", "renderer": "vertical_dot", "members": ["A", "B", "C", "D", "E"], "series": ["Series A"], "expected": {"Series A": {"A": 60, "B": 80, "C": 100, "D": 120, "E": 140}}, "target_member": "C", "target_series": "Series A", "base_index": 0},
+    {"type_id": "P2", "name": "Horizontal Single-Series Dot Plot", "encoding_family": "position", "renderer": "horizontal_dot", "members": ["A", "B", "C", "D", "E"], "series": ["Series A"], "expected": {"Series A": {"A": 60, "B": 80, "C": 100, "D": 120, "E": 140}}, "target_member": "C", "target_series": "Series A", "base_index": 0},
+    {"type_id": "P3", "name": "Vertical Multi-Series Dot Plot", "encoding_family": "position", "renderer": "vertical_dot", "members": ["A", "B", "C", "D"], "series": ["Series A", "Series B"], "expected": {"Series A": {"A": 60, "B": 80, "C": 100, "D": 120}, "Series B": {"A": 80, "B": 100, "C": 120, "D": 140}}, "target_member": "B", "target_series": "Series B", "base_index": 0},
+    {"type_id": "P4", "name": "Horizontal Multi-Series Dot Plot", "encoding_family": "position", "renderer": "horizontal_dot", "members": ["A", "B", "C", "D"], "series": ["Series A", "Series B"], "expected": {"Series A": {"A": 60, "B": 80, "C": 100, "D": 120}, "Series B": {"A": 80, "B": 100, "C": 120, "D": 140}}, "target_member": "B", "target_series": "Series B", "base_index": 0},
+    {"type_id": "A1", "name": "Pie Chart", "encoding_family": "angle", "renderer": "pie", "members": ["A", "B", "C", "D", "E"], "series": ["shares"], "expected": {"A": 30, "B": 25, "C": 20, "D": 15, "E": 10}, "target_member": "A", "compensation_member": "B", "base_index": 0, "label_layout": "outside"},
+    {"type_id": "A2", "name": "Donut Chart", "encoding_family": "angle", "renderer": "donut", "members": ["A", "B", "C", "D", "E"], "series": ["shares"], "expected": {"A": 30, "B": 25, "C": 20, "D": 15, "E": 10}, "target_member": "A", "compensation_member": "B", "base_index": 0, "label_layout": "inside"}
+  ],
+  "notes": {
+    "purpose": "calibration pilot only; candidate magnitudes not frozen",
+    "historical_data_policy": "all outputs are isolated under calibration/chart_generation_pilot_v1",
+    "axis_magnitude_definition": "delta = magnitude * (axis_max - axis_min), not magnitude * E",
+    "stacked_gt_policy": "segment_value is separate from cumulative_position; neighbor segment translation does not create an encoding event"
+  }
+}

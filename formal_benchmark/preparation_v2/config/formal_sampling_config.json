@@ -1,0 +1,349 @@
+{
+  "dataset_version": "etv_formal_benchmark_v2",
+  "config_version": "formal_sampling_v2.0.0",
+  "schema_version": "etv_gt_additive_v2",
+  "seed": 20261022,
+  "max_attempts": 500,
+  "chart_types": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "A1",
+    "A2"
+  ],
+  "core_factors": {
+    "complexity": [
+      "Low",
+      "High"
+    ],
+    "magnitude": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "direction": [
+      "Positive",
+      "Negative"
+    ],
+    "replicates_per_cell": 4
+  },
+  "splits": {
+    "dev_replicates": [
+      1
+    ],
+    "test_replicates": [
+      2,
+      3,
+      4
+    ],
+    "dev_bases": 144,
+    "test_bases": 432
+  },
+  "axis": {
+    "min": 0,
+    "max": 200,
+    "magnitude_parameters": {
+      "Small": 0.1,
+      "Medium": 0.2,
+      "Large": 0.3
+    },
+    "ticks": [
+      0,
+      40,
+      80,
+      120,
+      160,
+      200
+    ]
+  },
+  "angle": {
+    "magnitude_parameters": {
+      "Small": 0.3,
+      "Medium": 0.6,
+      "Large": 1.0
+    },
+    "start_angle_deg": 90,
+    "compensation_rule": "V_comp=E_comp-(V_primary-E_primary)"
+  },
+  "structure_ranges": {
+    "L1_L2": {
+      "low": [
+        3,
+        5
+      ],
+      "high": [
+        7,
+        10
+      ]
+    },
+    "L3_L4": {
+      "low": [
+        3,
+        4,
+        2
+      ],
+      "high": [
+        5,
+        7,
+        3
+      ]
+    },
+    "L5_L6": {
+      "low": [
+        3,
+        4,
+        2
+      ],
+      "high": [
+        5,
+        6,
+        3
+      ]
+    },
+    "P1_P2": {
+      "low": [
+        4,
+        5
+      ],
+      "high": [
+        8,
+        10
+      ]
+    },
+    "P3_P4": {
+      "low": [
+        3,
+        4,
+        2
+      ],
+      "high": [
+        5,
+        7,
+        3
+      ]
+    },
+    "A1_A2": {
+      "low": [
+        4,
+        5
+      ],
+      "high": [
+        6,
+        8
+      ]
+    }
+  },
+  "near_duplicate_mean_normalized_distance_threshold": 0.005,
+  "source_config_paths": [
+    "calibration/chart_generation_pilot_v1/config/pilot_config.json",
+    "calibration/angle_magnitude_pilot_v2/config/angle_pilot_config.json"
+  ],
+  "source_config_sha256": {
+    "pilot_v1": "a427ce330213f199b1e6be7d1b01e92daf611e925dee84363ec9ded6c66e5d2e",
+    "angle_v2": "65a5311fa124f899c649603f8754cabfd2cde37af5284370ffed4f80b8391f03"
+  },
+  "render_style_id": "matplotlib_fixed_v1",
+  "safety": {
+    "render_requires_explicit_confirmation": true,
+    "preparation_modes_do_not_render": true
+  },
+  "output_root": "formal_benchmark/preparation_v2",
+  "render_mode": "manifest_and_validation_subset",
+  "complexity_member_ranges": {
+    "L1_L2": {
+      "low": [
+        3,
+        5
+      ],
+      "high": [
+        7,
+        10
+      ]
+    },
+    "L3_L4": {
+      "low": [
+        3,
+        4,
+        2
+      ],
+      "high": [
+        5,
+        7,
+        3
+      ]
+    },
+    "L5_L6": {
+      "low": [
+        3,
+        4,
+        2
+      ],
+      "high": [
+        5,
+        6,
+        3
+      ]
+    },
+    "P1_P2": {
+      "low": [
+        4,
+        5
+      ],
+      "high": [
+        8,
+        10
+      ]
+    },
+    "P3_P4": {
+      "low": [
+        3,
+        4,
+        2
+      ],
+      "high": [
+        5,
+        7,
+        3
+      ]
+    },
+    "A1_A2": {
+      "low": [
+        4,
+        5
+      ],
+      "high": [
+        6,
+        8
+      ]
+    }
+  },
+  "value_distribution_rules": {
+    "well_separated": {
+      "non_monotonic_assignment": true,
+      "min_gap_axis": 12,
+      "min_gap_stack": 8,
+      "min_span_axis": 30,
+      "min_span_stack": 20,
+      "min_iqr_axis": 12,
+      "min_iqr_stack": 8
+    },
+    "near_equal": {
+      "max_span_axis": 22,
+      "max_span_stack": 18
+    },
+    "outlier": {
+      "compact_span_axis": 18,
+      "compact_span_stack": 12,
+      "min_separation_axis": 20,
+      "min_separation_stack": 18
+    },
+    "angle": {
+      "near_equal_max_span": 22,
+      "high_outlier_min_share": 40,
+      "low_outlier_max_share": 4,
+      "outlier_remainder_max_span": 18,
+      "well_separated_min_span": 30,
+      "well_separated_min_gap": 2,
+      "low_outlier_min_gap": 5
+    }
+  },
+  "target_position_levels": [
+    "front",
+    "middle",
+    "back"
+  ],
+  "angle_target_share_constraints": {
+    "candidate_range": [
+      15,
+      30
+    ],
+    "low_range": [
+      15,
+      30
+    ],
+    "high_range": [
+      15,
+      24
+    ],
+    "min_other_wedge_share": 3,
+    "minimum_readable_wedge_share": 3,
+    "positive_large_compensation_rule": "E_comp > E_primary",
+    "target_share_by_complexity": {
+      "Low": [
+        15,
+        30
+      ],
+      "High": [
+        15,
+        24
+      ]
+    }
+  },
+  "min_wedge_share": 3,
+  "color_style": {
+    "source": "calibration/chart_generation_pilot_v1/config/pilot_config.json",
+    "style_id": "matplotlib_fixed_v1",
+    "palette": [
+      "#4C78A8",
+      "#F58518",
+      "#54A24B",
+      "#E45756",
+      "#72B7B2",
+      "#B279A2",
+      "#FF9DA6"
+    ]
+  },
+  "near_duplicate_thresholds": {
+    "mean_normalized_distance": 0.005,
+    "cosine_similarity": 0.998,
+    "rank_pattern_similarity": 1.0,
+    "affine_residual": 0.01
+  },
+  "render_validation": {
+    "bases_per_chart": 2,
+    "states": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "total_images": 96,
+    "output_root": "formal_benchmark/preparation_v2/render_validation_only"
+  },
+  "base_count_per_type": 48,
+  "split_allocation": {
+    "dev": 12,
+    "test": 36
+  },
+  "render_style_overrides": {
+    "dpi": 110,
+    "figsize_inches": [
+      10,
+      6
+    ],
+    "font_family": "DejaVu Sans",
+    "label_font_size": 10,
+    "member_font_size": 10,
+    "title_font_size": 12,
+    "grid_alpha": 0.22,
+    "label_gap_points": 5,
+    "fixed_subplot": {
+      "left": 0.125,
+      "right": 0.9,
+      "bottom": 0.11,
+      "top": 0.88
+    }
+  },
+  "value_distributions": [
+    "well_separated",
+    "near_equal",
+    "outlier"
+  ]
+}

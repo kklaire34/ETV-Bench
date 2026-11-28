@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.transforms import Affine2D
 
-from src import generate as formal
+from generation import generate as formal
 
 LEVEL_VARIANTS = [
     ("Small", "Positive"), ("Small", "Negative"),

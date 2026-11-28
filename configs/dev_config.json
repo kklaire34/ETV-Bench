@@ -1,0 +1,185 @@
+{
+  "dataset_version": "etv_dev_v1.1.1",
+  "split": "dev",
+  "seed": 20261020,
+  "renderer": {
+    "backend": "matplotlib_agg",
+    "dpi": 110,
+    "figsize_inches": [
+      10,
+      6
+    ],
+    "font_family": "DejaVu Sans",
+    "label_font_size": 10,
+    "member_font_size": 10,
+    "title_font_size": 12,
+    "grid_alpha": 0.22,
+    "label_gap_points": 5
+  },
+  "axes": {
+    "y_min": 0,
+    "y_max": 200,
+    "y_ticks": [
+      0,
+      40,
+      80,
+      120,
+      160,
+      200
+    ],
+    "x_margin": 0.08
+  },
+  "error": {
+    "relative_magnitude_candidate": 0.4,
+    "directions_balanced": [
+      "UP",
+      "DOWN"
+    ],
+    "axis_read_tolerance_ratio": 0.02,
+    "share_read_tolerance_pp": 2.0,
+    "axis_audit_tolerance_ratio": 0.02,
+    "share_audit_tolerance_pp": 2.0
+  },
+  "structures": {
+    "single_bar": {
+      "chart_type": "bar",
+      "encoding_family": "length",
+      "members_by_density": {
+        "low": 5,
+        "moderate": 7
+      },
+      "series": 1,
+      "bar_width": 0.62,
+      "color": "#4C78A8",
+      "member_labels": true
+    },
+    "grouped_bar": {
+      "chart_type": "grouped_bar",
+      "encoding_family": "length",
+      "members_by_density": {
+        "low": 4,
+        "moderate": 5
+      },
+      "series": 2,
+      "bar_width": 0.34,
+      "colors": [
+        "#4C78A8",
+        "#F58518"
+      ],
+      "legend": true
+    },
+    "single_dot": {
+      "chart_type": "dot",
+      "encoding_family": "position",
+      "members_by_density": {
+        "low": 5,
+        "moderate": 7
+      },
+      "series": 1,
+      "marker_size": 78,
+      "color": "#4C78A8"
+    },
+    "multi_dot": {
+      "chart_type": "multi_dot",
+      "encoding_family": "position",
+      "members_by_density": {
+        "low": 4,
+        "moderate": 5
+      },
+      "series": 2,
+      "marker_size": 68,
+      "colors": [
+        "#4C78A8",
+        "#F58518"
+      ],
+      "markers": [
+        "o",
+        "D"
+      ],
+      "legend": true
+    },
+    "pie": {
+      "chart_type": "pie",
+      "encoding_family": "angle",
+      "members_by_density": {
+        "low": 5,
+        "moderate": 6
+      },
+      "label_layouts": [
+        "inside",
+        "outside"
+      ],
+      "min_share_percent": 8.0,
+      "start_angle": 90,
+      "outside_label_radius": 1.28
+    },
+    "donut": {
+      "chart_type": "donut",
+      "encoding_family": "angle",
+      "members_by_density": {
+        "low": 5,
+        "moderate": 6
+      },
+      "label_layouts": [
+        "inside",
+        "outside"
+      ],
+      "min_share_percent": 8.0,
+      "start_angle": 90,
+      "outside_label_radius": 1.28,
+      "hole_radius": 0.48
+    }
+  },
+  "instances_per_structure": 4,
+  "diagnostic_base_index": 0,
+  "diagnostic_conditions": [
+    "consistent",
+    "label_high",
+    "label_low",
+    "no_label"
+  ],
+  "diagnostic_label_delta": {
+    "axis_relative": 0.12,
+    "share_percentage_points": 4.0
+  },
+  "qa": {
+    "models": [
+      "qwen/qwen3.7-plus",
+      "z-ai/glm-4.6v"
+    ],
+    "max_retries": 2,
+    "backoff_seconds": [
+      2,
+      4
+    ],
+    "default_max_cost_usd": null,
+    "token_estimates": {
+      "main_input": 1800,
+      "main_output": 500,
+      "read_input": 1500,
+      "read_output": 500,
+      "consistency_input": 1200,
+      "consistency_output": 300
+    }
+  },
+  "notes": {
+    "error_magnitude_status": "development_candidate_not_calibrated",
+    "model_ids_status": "historically observed; current availability not checked",
+    "prices_status": "unknown; do not infer zero cost",
+    "scoring_rules": "GT truth, numerical reading, and evidence audit are scored separately",
+    "previous_config": "configs/archive/dev_config_v1.0.0.json"
+  },
+  "prompt_version": "v1.1.1",
+  "scorer_version": "v1.1.1",
+  "config_version": "v1.1.1",
+  "angle_exchange_difference_pp": {
+    "instances_0_1": [
+      10,
+      15
+    ],
+    "instances_2_3": [
+      6,
+      9
+    ]
+  }
+}

@@ -2,7 +2,7 @@ from __future__ import annotations
 import hashlib, json, xml.etree.ElementTree as ET
 from pathlib import Path
 from PIL import Image
-from .generate import KINDS, STATES, sha256
+from generation.generate import KINDS, STATES, sha256
 from .requests import read_jsonl
 from .evaluate import score_error_detection, score_reading, evidence_supported_detection, audit_from_predictions, identity_map, normalize_number, parse_json_response, validate_task_payload
 

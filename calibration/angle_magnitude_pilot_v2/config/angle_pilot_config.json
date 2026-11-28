@@ -1,0 +1,42 @@
+{
+  "pilot_version": "angle_magnitude_pilot_v2",
+  "dataset_version": "etv_angle_pilot_v2",
+  "config_version": "angle_magnitude_calibration_v2.0.0",
+  "renderer_version": "etv_fixed_layout_candidate_v1",
+  "split": "calibration_pilot_only",
+  "seed": 20261022,
+  "renderer": {
+    "backend": "matplotlib_agg",
+    "dpi": 110,
+    "figsize_inches": [10, 6],
+    "font_family": "DejaVu Sans",
+    "label_font_size": 10,
+    "member_font_size": 10,
+    "title_font_size": 12,
+    "grid_alpha": 0.22,
+    "label_gap_points": 5,
+    "fixed_subplot": {"left": 0.125, "right": 0.9, "bottom": 0.11, "top": 0.88}
+  },
+  "numeric_axis": {"min": 0, "max": 200, "ticks": [0, 40, 80, 120, 160, 200]},
+  "angle": {
+    "start_angle_deg": 90,
+    "primary_target": "A",
+    "compensation_target": "B",
+    "members": ["A", "B", "C", "D", "E"],
+    "relative_magnitude_parameters": {"Small": 0.3, "Medium": 0.6, "Large": 1.0},
+    "old_pilot_v1_base_shares": {"A": 30, "B": 25, "C": 20, "D": 15, "E": 10},
+    "expected_shares": {"A": 20, "B": 45, "C": 15, "D": 12, "E": 8}
+  },
+  "chart_subtypes": [
+    {"type_id": "A1", "name": "Pie Chart", "encoding_family": "angle", "renderer": "pie", "members": ["A", "B", "C", "D", "E"], "series": ["shares"], "expected": {"A": 20, "B": 45, "C": 15, "D": 12, "E": 8}, "target_member": "A", "compensation_member": "B", "label_layout": "outside"},
+    {"type_id": "A2", "name": "Donut Chart", "encoding_family": "angle", "renderer": "donut", "members": ["A", "B", "C", "D", "E"], "series": ["shares"], "expected": {"A": 20, "B": 45, "C": 15, "D": 12, "E": 8}, "target_member": "A", "compensation_member": "B", "label_layout": "inside"}
+  ],
+  "notes": {
+    "purpose": "angle magnitude calibration candidate; not frozen",
+    "historical_policy": "Pilot v1 and formal/historical datasets remain unchanged",
+    "positive_rule": "V_primary = E * (1 + r)",
+    "negative_rule": "V_primary = E / (1 + r)",
+    "compensation_rule": "V_compensation = E_compensation - (V_primary - E_primary)",
+    "no_normalization_or_clipping": true
+  }
+}
